@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>TezYoz — tez yozish sinovi</title>
+<meta name="claude:search" content="TezYoz: o‘zbek tilidagi tez yozish (typing speed) sinovi, Monkeytype’ga o‘xshash. Vaqt darajalari, turli matnlar (so‘zlar, maqollar, Yangi yil, raqamlar), TOP-5 reyting jadvali, bosiladigan bayram bezaklari va 2027 yilgacha sanoq.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>❄️ TezYoz</h1>
+<button id="th">Mavzu: Qish</button><button id="sn" class="on">Qor: yoqilgan</button></div>
+
+<div class="ny"><span>🎄 Yangi 2027 yilgacha qoldi:</span><b id="cd">…</b></div>
+
+<div class="row"><span>Daraja:</span><div id="lv"></div></div>
+<div class="row"><span>Matn turi:</span><div id="tp"></div></div>
+
+<div id="box">
+<div id="words" aria-live="off"></div>
+<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Yozishni boshlang…" aria-label="Matnni shu yerga yozing">
+<div class="stats"><div>Vaqt: <b id="tm">30</b></div><div>Tezlik: <b id="wp">0</b> so‘z/daq</div><div>Aniqlik: <b id="ac">100</b>%</div>
+<button id="rs">Qayta boshlash</button></div>
+</div>
+<div id="res"></div>
+
+<h2 style="margin:24px 0 10px">🏆 TOP-5: <span id="lt"></span></h2>
+<table><thead><tr><th>#</th><th>Ism</th><th>So‘z/daq</th></tr></thead><tbody id="lb"></tbody></table>
+
+<div class="decor">
+<svg viewBox="0 0 100 130" role="img" aria-label="Archa"><polygon points="50,6 82,50 18,50" fill="#1e8f4e"/><polygon points="50,30 90,86 10,86" fill="#17773f"/><polygon points="50,60 96,118 4,118" fill="#126434"/><rect x="44" y="118" width="12" height="10" fill="#6b4423"/><polygon id="star" points="50,0 53,7 61,7 55,12 57,20 50,15 43,20 45,12 39,7 47,7" fill="#f2c400" style="cursor:pointer"/>
+<circle class="bb" cx="42" cy="42" r="5" fill="#e63946" style="cursor:pointer"/><circle class="bb" cx="60" cy="66" r="5" fill="#3a86ff" style="cursor:pointer"/><circle class="bb" cx="34" cy="78" r="5" fill="#ffbe0b" style="cursor:pointer"/><circle class="bb" cx="68" cy="96" r="5" fill="#e63946" style="cursor:pointer"/><circle class="bb" cx="40" cy="104" r="5" fill="#8338ec" style="cursor:pointer"/></svg>
+<button id="sm" style="font-size:44px;padding:4px 12px" aria-label="Qorbobo">⛄</button>
+<div class="bubble" id="bu">Archadagi sharlarni, yulduzni va qorbobani bosib ko‘ring!</div>
+</div>
+<footer>TezYoz — o‘quv loyihasi. Reyting faqat shu qurilmada saqlanadi. Apostrof uchun oddiy ' belgisini yozing (o'zbek, g'oya).</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

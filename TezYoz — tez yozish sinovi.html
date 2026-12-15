@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>TezYoz — tez yozish sinovi</title>
+<meta name="claude:search" content="TezYoz: o‘zbek tilidagi tez yozish (typing speed) sinovi, Monkeytype’ga o‘xshash. Vaqt darajalari, turli matnlar (so‘zlar, maqollar, Yangi yil, raqamlar), TOP-5 reyting jadvali, bosiladigan bayram bezaklari va 2027 yilgacha sanoq.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef5fb;--card:#fff;--ink:#16263a;--mute:#5f7388;--line:#d3e0ec;--acc:#1f7ae0;--on:#fff;--ok:#1b8a4b;--bad:#d4381f;--gold:#e8a800;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#0d1624;--card:#15233a;--ink:#e6eefb;--mute:#93a8c4;--line:#26395a;--acc:#5aa8ff;--on:#071427;--ok:#4cd184;--bad:#ff6b50}
+:root[data-theme=green]{--bg:#0f2a22;--card:#163a30;--ink:#eaf6f0;--mute:#9cc4b5;--line:#2a5546;--acc:#ff5a4d;--on:#fff;--ok:#7be0a4;--bad:#ffb199}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme=green]){--bg:#0d1624;--card:#15233a;--ink:#e6eefb;--mute:#93a8c4;--line:#26395a;--acc:#5aa8ff;--on:#071427;--ok:#4cd184;--bad:#ff6b50}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif;min-height:100%}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.15}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:34px;margin-right:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px}
+button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ny{background:var(--acc);color:var(--on);border-radius:12px;padding:12px 16px;margin:14px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ny b{font:700 22px Georgia,serif;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.row span{color:var(--mute);min-width:84px}
+#box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+#words{font:22px/1.9 "Courier New",monospace;height:5.7em;overflow:hidden;position:relative;word-break:keep-all}
+#words span{margin-right:.6em;display:inline-block;color:var(--mute)}
+#words .ok{color:var(--ok)}#words .bad{color:var(--bad);text-decoration:line-through}
+#words .cur{color:var(--ink);border-bottom:3px solid var(--acc)}
+#words .cur.err{color:var(--bad)}
+#inp{width:100%;margin-top:10px;font:20px "Courier New",monospace;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.stats{display:flex;gap:18px;font-size:18px;margin-top:10px;flex-wrap:wrap}
+.stats b{font:700 26px Georgia,serif}
+#res{display:none;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:14px;margin-top:12px}
+#res input{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin-right:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
+tr.me td{background:var(--gold);color:#2a1c00;font-weight:700}
+.decor{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.decor svg{height:130px;width:auto}
+.bubble{background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px;flex:1 1 200px}
+.flake{position:fixed;top:-30px;font-size:22px;z-index:3;cursor:pointer;border:0;background:none;padding:6px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{animation:none;top:20%}}
+footer{color:var(--mute);font-size:14px;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>❄️ TezYoz</h1>
+<button id="th">Mavzu: Qish</button><button id="sn" class="on">Qor: yoqilgan</button></div>
+
+<div class="ny"><span>🎄 Yangi 2027 yilgacha qoldi:</span><b id="cd">…</b></div>
+
+<div class="row"><span>Daraja:</span><div id="lv"></div></div>
+<div class="row"><span>Matn turi:</span><div id="tp"></div></div>
+
+<div id="box">
+<div id="words" aria-live="off"></div>
+<input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Yozishni boshlang…" aria-label="Matnni shu yerga yozing">
+<div class="stats"><div>Vaqt: <b id="tm">30</b></div><div>Tezlik: <b id="wp">0</b> so‘z/daq</div><div>Aniqlik: <b id="ac">100</b>%</div>
+<button id="rs">Qayta boshlash</button></div>
+</div>
+<div id="res"></div>
+
+<h2 style="margin:24px 0 10px">🏆 TOP-5: <span id="lt"></span></h2>
+<table><thead><tr><th>#</th><th>Ism</th><th>So‘z/daq</th></tr></thead><tbody id="lb"></tbody></table>
+
+<div class="decor">
+<svg viewBox="0 0 100 130" role="img" aria-label="Archa"><polygon points="50,6 82,50 18,50" fill="#1e8f4e"/><polygon points="50,30 90,86 10,86" fill="#17773f"/><polygon points="50,60 96,118 4,118" fill="#126434"/><rect x="44" y="118" width="12" height="10" fill="#6b4423"/><polygon id="star" points="50,0 53,7 61,7 55,12 57,20 50,15 43,20 45,12 39,7 47,7" fill="#f2c400" style="cursor:pointer"/>
+<circle class="bb" cx="42" cy="42" r="5" fill="#e63946" style="cursor:pointer"/><circle class="bb" cx="60" cy="66" r="5" fill="#3a86ff" style="cursor:pointer"/><circle class="bb" cx="34" cy="78" r="5" fill="#ffbe0b" style="cursor:pointer"/><circle class="bb" cx="68" cy="96" r="5" fill="#e63946" style="cursor:pointer"/><circle class="bb" cx="40" cy="104" r="5" fill="#8338ec" style="cursor:pointer"/></svg>
+<button id="sm" style="font-size:44px;padding:4px 12px" aria-label="Qorbobo">⛄</button>
+<div class="bubble" id="bu">Archadagi sharlarni, yulduzni va qorbobani bosib ko‘ring!</div>
+</div>
+<footer>TezYoz — o‘quv loyihasi. Reyting faqat shu qurilmada saqlanadi. Apostrof uchun oddiy ' belgisini yozing (o'zbek, g'oya).</footer>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var W={soz:"kitob maktab do'st oila uy shahar bahor qish yoz kuz quyosh oy yulduz daryo tog' bog' gul daraxt non choy suv yo'l mashina samolyot telefon kompyuter dastur o'quvchi o'qituvchi savol javob vaqt kun tun sabr bilim mehnat tinchlik quvonch tabassum sayohat musiqa rasm qalam daftar stol deraza eshik olma anor uzum nok qovun".split(" "),
+maqol:["Ilm olish najot yo'li","Oz-oz o'rganib dono bo'lur","Birlashgan o'zar birlashmagan to'zar","Mehnat qilsang rohat ko'rarsan","Yaxshi so'z jon ozig'i","Sabr tagi sariq oltin","Bir yigitga yetmish hunar oz","Ko'p yashagan emas ko'p o'qigan biladi","Do'st boshga kulfat tushganda bilinar","Tinchlik bor joyda baraka bor"],
+yil:["Yangi yil muborak bo'lsin","Archa yonida bayram qilamiz","Qor yog'moqda va hamma xursand","2027 yil omad keltirsin","Sovg'alar archa ostida kutmoqda","Qorbobo hammaga sovg'a olib keladi","Yangi yilda yangi maqsadlar qo'yamiz","Soat o'n ikkida tilak tilaymiz","Stolda palov va shirinliklar bor","Do'stlar bilan qorda o'ynaymiz"],
+raqam:"2027 15-yanvar 100% +998 3.14 A1B2 12:30 2026 #tez 50so'm 7/24 v2.0 @uz 99% 1-sinf 365 kun".split(" ")};
+var N={soz:"So‘zlar",maqol:"Maqollar",yil:"Yangi yil",raqam:"Raqamlar"},DUR=[15,30,60],DN={15:"Oson 15s",30:"O‘rta 30s",60:"Qiyin 60s"};
+var SEED={15:[["Jasur",62],["Madina",55],["Sardor",48],["Dilnoza",41],["Bekzod",34]],30:[["Madina",71],["Jasur",64],["Sardor",57],["Dilnoza",49],["Bekzod",42]],60:[["Jasur",78],["Madina",70],["Sardor",63],["Dilnoza",55],["Bekzod",47]]};
+var dur=30,typ="soz",words=[],idx=0,ok=0,typed=0,left=30,tmr=null,started=false,done=false;
+function norm(s){return s.replace(/[‘’ʻ`´]/g,"'")}
+function gen(){var a=[],i;if(typ=="soz"||typ=="raqam"){for(i=0;i<160;i++)a.push(W[typ][Math.random()*W[typ].length|0])}
+ else{var s=W[typ].slice().sort(function(){return Math.random()-.5});while(a.length<160)s.forEach(function(x){a=a.concat(x.split(" "))})}return a}
+function btns(id,items,cur,f){$(id).innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.textContent=it[1];b.className=it[0]==cur?"on":"";b.onclick=function(){f(it[0])};b.style.marginRight="6px";$(id).appendChild(b)})}
+function menu(){btns("lv",DUR.map(function(d){return[d,DN[d]]}),dur,function(d){dur=d;reset()});btns("tp",Object.keys(N).map(function(k){return[k,N[k]]}),typ,function(k){typ=k;reset()})}
+function reset(){clearInterval(tmr);started=done=false;idx=ok=typed=0;left=dur;words=gen();$("words").innerHTML=words.map(function(w,i){return"<span id=w"+i+">"+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>"}).join(" ");$("w0").className="cur";$("words").scrollTop=0;$("inp").value="";$("inp").disabled=false;$("res").style.display="none";$("tm").textContent=dur;$("wp").textContent=0;$("ac").textContent=100;$("lt").textContent=DN[dur];menu();board();$("inp").focus()}
+function wpm(){var t=dur-left;return t>0?Math.round(ok/5/(t/60)):0}
+function tick(){left--;$("tm").textContent=left;$("wp").textContent=wpm();if(left<=0)finish()}
+$("inp").addEventListener("input",function(){if(done)return;if(!started){started=true;tmr=setInterval(tick,1000)}
+ var v=norm(this.value),w=norm(words[idx]),c=$("w"+idx);
+ if(/\s$/.test(v)){var t=v.trim();typed+=w.length+1;if(t==w){ok+=w.length+1;c.className="ok"}else c.className="bad";idx++;this.value="";c=$("w"+idx);c.className="cur";$("words").scrollTop=Math.max(0,c.offsetTop-$("words").offsetTop-40);$("ac").textContent=typed?Math.round(ok/typed*100):100}
+ else c.className=w.indexOf(v)==0?"cur":"cur err"});
+function load(d){try{var r=JSON.parse(localStorage.getItem("tezyoz"+d));if(r&&r.length)return r}catch(e){}return SEED[d].slice()}
+function save(d,l){try{localStorage.setItem("tezyoz"+d,JSON.stringify(l))}catch(e){}}
+function board(me){var l=load(dur);$("lb").innerHTML=l.map(function(r,i){return"<tr"+(me===i?' class="me"':"")+"><td>"+(i+1)+(i==0?" 🥇":"")+"</td><td></td><td>"+r[1]+"</td></tr>"}).join("");[].forEach.call($("lb").rows,function(tr,i){tr.cells[1].textContent=l[i][0]})}
+function finish(){clearInterval(tmr);done=true;$("inp").disabled=true;var s=wpm(),a=typed?Math.round(ok/typed*100):100,l=load(dur),r=$("res");r.style.display="block";
+ r.innerHTML="<b style=\"font-size:20px\">Natija: "+s+" so‘z/daq, aniqlik "+a+"%</b><div id=ex></div>";
+ var top=s>0&&(l.length<5||s>l[l.length-1][1]);
+ if(top){$("ex").innerHTML="<p>🎉 Siz TOP-5 ga kirdingiz! Ismingizni yozing:</p><input id=nm maxlength=14 placeholder=Ism><button id=sv class=on>Saqlash</button>";
+  $("sv").onclick=function(){var n=$("nm").value.trim()||"Mehmon";l.push([n,s]);l.sort(function(x,y){return y[1]-x[1]});var p=l.findIndex(function(x){return x[0]==n&&x[1]==s});l=l.slice(0,5);save(dur,l);board(p);$("ex").innerHTML="<p>Saqlandi! Reytingdagi o‘rningiz: "+(p+1)+".</p>"}}
+ else $("ex").innerHTML="<p>TOP-5 ga kirish uchun "+(l[l.length-1][1]+1)+" so‘z/daq kerak. Yana urinib ko‘ring!</p>"}
+$("rs").onclick=reset;
+document.addEventListener("keydown",function(e){if(e.key=="Tab"){e.preventDefault();reset()}});
+// 2027 countdown
+function cd(){var d=new Date(2027,0,1)-new Date();if(d<=0){$("cd").textContent="Yangi yil muborak! 🎉";return}var D=d/864e5|0,h=d/36e5%24|0,m=d/6e4%60|0,s=d/1e3%60|0,p=function(x){return(x<10?"0":"")+x};$("cd").textContent=D+" kun "+p(h)+":"+p(m)+":"+p(s)}
+cd();setInterval(cd,1000);
+// themes
+var TH=[["light","Qish"],["dark","Tun"],["green","Zumrad"]],ti=0;
+$("th").onclick=function(){ti=(ti+1)%3;document.documentElement.setAttribute("data-theme",TH[ti][0]);this.textContent="Mavzu: "+TH[ti][1]};
+// decor
+var C=["#e63946","#3a86ff","#ffbe0b","#8338ec","#06d6a0","#ff7b00"];
+[].forEach.call(document.querySelectorAll(".bb"),function(c){c.onclick=function(){var i=C.indexOf(c.getAttribute("fill"));c.setAttribute("fill",C[(i+1)%C.length]);$("bu").textContent="Shar rangi o‘zgardi ✨"}});
+$("star").onclick=function(){var t=["Yulduz yonmoqda! 2027 yil omadli bo‘lsin ⭐","Tilak tiling: bu yil tezroq yozishni o‘rganasiz!"];$("bu").textContent=t[Math.random()*2|0]};
+$("sm").onclick=function(){var t=["Yangi yil muborak! 🎁","Qor juda yaxshi, lekin burnim sovib ketdi 🥕","Har kuni 10 daqiqa mashq qiling, natija bo‘ladi.","Tezlikdan oldin aniqlik muhim!"];$("bu").textContent=t[Math.random()*t.length|0]};
+// clickable snowflakes
+var snow=true,fl=[];
+function mk(){var b=document.createElement("button");b.className="flake";b.textContent=["❄️","❅","❆"][Math.random()*3|0];b.setAttribute("aria-label","Qor parchasi");b.style.left=Math.random()*95+"%";b.style.animationDuration=8+Math.random()*10+"s";b.style.animationDelay=-Math.random()*10+"s";b.onclick=function(){b.textContent="✨";setTimeout(function(){b.style.left=Math.random()*95+"%";b.textContent="❄️"},300);$("bu").textContent="Qor parchasi ushlandi! ❄️"};document.body.appendChild(b);fl.push(b)}
+for(var i=0;i<14;i++)mk();
+$("sn").onclick=function(){snow=!snow;fl.forEach(function(f){f.style.display=snow?"":"none"});this.textContent="Qor: "+(snow?"yoqilgan":"o‘chirilgan");this.className=snow?"on":""};
+reset();
+</script>
+</body>
+</html>
